@@ -1,0 +1,14 @@
+// Versioned and effective-dated: a change inserts a new row, never edits one.
+// Current value = row with the highest version where effective_from <= now().
+model Setting {
+  id            Int      @id @default(autoincrement())
+  key           String
+  value         String
+  version       Int
+  effectiveFrom DateTime @default(now()) @map("effective_from") @db.Timestamptz(6)
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@unique([key, version])
+  @@index([key, effectiveFrom])
+  @@map("settings")
+}

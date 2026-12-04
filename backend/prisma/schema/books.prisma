@@ -1,0 +1,17 @@
+model Book {
+  id          Int       @id @default(autoincrement())
+  isbn        String?   @db.VarChar(20)
+  title       String
+  authors     String[]
+  category    String?
+  totalCopies Int       @default(1) @map("total_copies")
+  coverPath   String?   @map("cover_path")
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deletedAt   DateTime? @map("deleted_at") @db.Timestamptz(6)
+  loans       Loan[]
+
+  @@index([category])
+  @@index([createdAt])
+  @@map("books")
+}
