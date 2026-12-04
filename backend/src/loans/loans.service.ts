@@ -33,7 +33,7 @@ export class LoansService {
         return this.prisma.$transaction(async (tx) => {
             await tx.$queryRaw`SELECT id FROM books where id = ${dto.bookId} FOR UPDATE`;
             await tx.$queryRaw`SELECT id FROM members where id = ${dto.memberId} FOR UPDATE`;
-            const book = await tx.member.findFirst({ where: { id: dto.bookId, deletedAt: null } });
+            const book = await tx.book.findFirst({ where: { id: dto.bookId, deletedAt: null } });
             const member = await tx.member.findFirst({ where: { id: dto.memberId, deletedAt: null } });
             if (!book) throw new NotFoundError(' Book Not Found');
             if (!member) throw new NotFoundError('Member Not Found');
