@@ -3,7 +3,7 @@ import * as bcrypt from 'bcrypt';
 const prisma = new PrismaClient();
 const PERMS = ['books.edit', 'loans.manage', 'settings.edit'];
 const ROLE_PERMS: Record<string, string[]> = { admin: PERMS, librarian: ['books.edit', 'loans.manage'], member: [] }
-const SETTINGS: Record<string, string> = { loan_days: '14', finr_per_day: '0.50', fine_currency: 'INR', max_loans_per_member: '3', max_login_failures: '5', lockout_minutes: '15', session_hours: '8', openlibrary_timeout_ms: '3000', openlibrary_retries: '3', openlibrary_backoff_ms: '200', cover_max_bytes: '2097152', export_max_rows: '5000' };
+const SETTINGS: Record<string, string> = { loan_days: '14', fine_per_day: '0.50', fine_currency: 'INR', max_loans_per_member: '3', max_login_failures: '5', lockout_minutes: '15', session_hours: '8', openlibrary_timeout_ms: '3000', openlibrary_retries: '3', openlibrary_backoff_ms: '200', cover_max_bytes: '2097152', export_max_rows: '5000' };
 const CATEGORIES = ['Fiction', 'Science', 'History', 'Technology', 'Art'];
 async function main() {
     const pw = process.env.SEED_PASSWORD;

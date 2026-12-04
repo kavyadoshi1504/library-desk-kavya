@@ -7,8 +7,9 @@ import { SettingsModule } from './settings/settings.module';
 import { BooksModule } from './books/books.module';
 import { MembersModule } from './members/members.module';
 import { LoansModule } from './loans/loans.module';
+import { CacheModule } from './cache/cache.module';
 @Module({
-  imports: [ConfigModule.forRoot({ isGlobal: true }), ThrottlerModule.forRoot([{ ttl: 60_000, limit: 100 }]), PrismaModule, SettingsModule, BooksModule, MembersModule, LoansModule],
+  imports: [ConfigModule.forRoot({ isGlobal: true }), ThrottlerModule.forRoot([{ ttl: 60_000, limit: 100 }]), PrismaModule, SettingsModule, BooksModule, MembersModule, LoansModule, CacheModule],
   providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],
 })
 export class AppModule {}
