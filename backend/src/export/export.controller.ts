@@ -1,0 +1,13 @@
+import { Controller, Get, StreamableFile, UseGuards } from "@nestjs/common";
+import { AuthGuard } from "../common/auth.guard";
+import { PermissionGuard, RequiresPermission } from "../common/permissions";
+import { ExportService } from "./export.service";
+@UseGuards(AuthGuard, PermissionGuard)
+@Controller('export')
+export class ExportController {
+    constructor(private exporter: ExportService) {}
+    @Get('loans.xlsx') @RequiresPermission('loans.manage')
+    async loans() {
+        return new StreamableFile(await this.exporter.loanXlsx(), { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', disposition: 'attachment; filname="loans.xlsx"'});
+    }
+}
