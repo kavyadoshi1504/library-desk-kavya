@@ -4,3 +4,4 @@ dist/
 backups/
 backend/uploads/*
 !backend/uploads/.gitkeep
+jar
