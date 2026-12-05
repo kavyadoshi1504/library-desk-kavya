@@ -8,7 +8,7 @@ const ANY = 'any_user';
 export const RequiresPermission = (key: string) => SetMetadata(PERM, key);
 export const AnyUser = () => SetMetadata(ANY, true);
 export const CurrentUser = createParamDecorator((_: unknown, ctx: ExecutionContext) => ctx.switchToHttp().getRequest<Request>().user);
-export const scopeMemberId = (u: AuthUser): number | undefined =>u.permission.includes('loans.manage') ? undefined : u.memberId ?? undefined;
+export const scopeMemberId = (u: AuthUser): number | undefined =>u.permission.includes('loans.manage') ? undefined : u.memberId ?? 0;
 @Injectable()
 export class PermissionGuard implements CanActivate {
     constructor(private reflector: Reflector) {}

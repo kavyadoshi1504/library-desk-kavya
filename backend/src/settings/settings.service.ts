@@ -1,9 +1,8 @@
-import { Inject, Injectable } from "@nestjs/common";
+import { Injectable } from "@nestjs/common";
 import { Prisma } from "@prisma/client";
 import { NotFoundError, ValidationError } from "../common/exceptions";
 import { orConflict } from "../common/or-conflict";
 import { PrismaService } from "../prisma/prisma.service";
-import { mergeWith, retry } from "rxjs";
 @Injectable()
 export class SettingService {
     constructor(private prisma: PrismaService) {}

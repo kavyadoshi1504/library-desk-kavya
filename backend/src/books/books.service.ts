@@ -15,7 +15,7 @@ import { sniffImage } from "../common/image";
 import { PayloadTooLargeError, ValidationError } from "../common/exceptions";
 import { FileStorage } from "../storage/file-storage";
 import { SettingService } from "../settings/settings.service";
-const MIME: Record<string, string> = { jpg: 'image/jpeg', png: 'image/pg', webp: 'image/webp'};
+const MIME: Record<string, string> = { jpg: 'image/jpeg', png: 'image/png', webp: 'image/webp'};
 const SORTS = ['createdAt', 'title', 'category'] as const;
 @Injectable()
 export class BooksService {

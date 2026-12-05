@@ -2,7 +2,6 @@ import { Type } from 'class-transformer';
 import { IsIn, IsInt, IsOptional, IsString, Max, Min } from 'class-validator';
 import { camel } from './case';
 import { ValidationError } from './exceptions';
-import { skip } from 'node:test';
 export class PaginationDto {
     @IsOptional() @Type(() => Number) @IsInt() @Min(1)
     page = 1;
