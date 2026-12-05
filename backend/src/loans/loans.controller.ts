@@ -2,22 +2,27 @@ import { Body, Controller, Get, HttpCode, Param, ParseIntPipe, Post, Query } fro
 import { CreateLoanDto } from "./dto/create-loan.dto";
 import { ListLoansDto } from "./dto/list-loans.dto";
 import { LoansService } from "./loans.service";
+import { UseGuards } from "@nestjs/common";
+import { AuthGuard } from "../common/auth.guard";
+import { PermissionGuard, AnyUser, RequiresPermission, CurrentUser, scopeMemberId } from "../common/permissions";
+import { AuthUser } from "src/common/auth.types";
+@UseGuards(AuthGuard, PermissionGuard)
 @Controller('loans')
 export class LoansController {
     constructor(private loans: LoansService) {}
-    @Get() list(@Query() q: ListLoansDto) {
-        return this.loans.list(q);
+    @Get() @AnyUser() list(@Query() q: ListLoansDto, @CurrentUser() u: AuthUser) {
+        return this.loans.list(q, scopeMemberId(u));
     }
-    @Get(':id') get(@Param('id', ParseIntPipe) id: number) {
-        return this.loans.get(id);
+    @Get(':id') @AnyUser() get(@Param('id', ParseIntPipe) id: number, @CurrentUser() u: AuthUser) {
+        return this.loans.get(id, scopeMemberId(u));
     }
-    @Post() lend(@Body() dto: CreateLoanDto) {
-        return this.loans.lend(dto);
+    @Post() @RequiresPermission('loans.manage') lend(@Body() dto: CreateLoanDto, @CurrentUser() u: AuthUser) {
+        return this.loans.lend(dto, scopeMemberId(u));
     }
-    @Post(':id/return') @HttpCode(200) returnLoan(@Param('id', ParseIntPipe) id: number) {
-        return this.loans.returnLoan(id);
+    @Post(':id/return') @HttpCode(200) @RequiresPermission('loans.manage') returnLoan(@Param('id', ParseIntPipe) id: number, @CurrentUser() u: AuthUser) {
+        return this.loans.returnLoan(id, scopeMemberId(u));
     }
-    @Post(':id/lose') @HttpCode(200) lose(@Param('id', ParseIntPipe) id: number) {
-        return this.loans.markLost(id);
+    @Post(':id/lose') @HttpCode(200) @RequiresPermission('loans.manage') lose(@Param('id', ParseIntPipe) id: number, @CurrentUser() u: AuthUser) {
+        return this.loans.markLost(id, scopeMemberId(u));
     }
 }

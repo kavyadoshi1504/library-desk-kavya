@@ -7,10 +7,12 @@ import { PrismaService } from "../prisma/prisma.service";
 import { CreateBookDto } from "./dto/create-book.dto";
 import { ListBooksDto } from "./dto/list-books.dto";
 import { UpdateBookDto } from "./dto/update-book.dto";
+import { IsbnLookup } from "../integrations/openlibrary/isbn-lookup";
+import { CreateBookByIsbnDto } from "./dto/create-book-by-isbn.dto";
 const SORTS = ['createdAt', 'title', 'category'] as const;
 @Injectable()
 export class BooksService {
-    constructor(private prisma: PrismaService) {}
+    constructor(private prisma: PrismaService, private isbnLookup: IsbnLookup) {}
     async list(q: ListBooksDto) {
         const where: Prisma.BookWhereInput= { deletedAt: null, category: q.category, ...(q.author ? { authors: { has: q.author } } : {}) };
         const [items, total] = await Promise.all([this.prisma.book.findMany({ where, orderBy: sortBy<Prisma.BookOrderByWithRelationInput>(q, SORTS, 'createdAt'), ...pageArgs(q) }), this.prisma.book.count({ where })]);
@@ -40,5 +42,10 @@ export class BooksService {
         if ((await this.onLoan(id)) > 0) throw new ConflictError('Book has copies on loan');
         await this.prisma.book.update({ where: { id }, data: { deletedAt: new Date() } });
         return { deleted: true };
+    }
+    async createByIsbn(dto: CreateBookByIsbnDto) {
+        const info = await this.isbnLookup.find(dto.isbn);
+        if (!info) throw new NotFoundError('ISBN not found');
+        return this.create({ isbn: dto.isbn, title: info.title, authors: info.authors.length ? info.authors : ['Unknown'], category: dto.category, totalCopies: dto.totalCopies});
     }
 }
