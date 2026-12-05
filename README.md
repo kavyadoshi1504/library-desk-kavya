@@ -10,9 +10,7 @@ express-session, bcrypt, Jest, supertest, exceljs, Swagger.
 1. `nvm use`
 2. `cp .env.example .env` and fill in real values. Copy it to `backend/.env` too.
 3. Start the databases:
-   - `docker run -d --name library-pg -e POSTGRES_PASSWORD=<from .env> -e POSTGRES_DB=library -p 5432:5432 postgres:16`
-   - `docker run -d --name library-redis -p 6379:6379 redis:7`
-   - `docker exec library-pg createdb -U postgres library_test`
+   `docker compose up -d`
 4. `cd backend && npm install`
 5. `npx prisma migrate dev`
 6. `npx prisma db seed`
