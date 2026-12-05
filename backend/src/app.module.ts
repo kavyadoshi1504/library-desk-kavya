@@ -9,8 +9,9 @@ import { MembersModule } from './members/members.module';
 import { LoansModule } from './loans/loans.module';
 import { CacheModule } from './cache/cache.module';
 import { AuthModule } from './auth/auth.module';
+import { OpenLibraryModule } from './integrations/openlibrary/openlibrary.module';
 @Module({
-  imports: [ConfigModule.forRoot({ isGlobal: true }), ThrottlerModule.forRoot([{ ttl: 60_000, limit: 100 }]), PrismaModule, SettingsModule, BooksModule, MembersModule, LoansModule, CacheModule, AuthModule],
+  imports: [ConfigModule.forRoot({ isGlobal: true }), ThrottlerModule.forRoot([{ ttl: 60_000, limit: 100 }]), PrismaModule, SettingsModule, BooksModule, MembersModule, LoansModule, CacheModule, AuthModule, OpenLibraryModule],
   providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],
 })
 export class AppModule {}
