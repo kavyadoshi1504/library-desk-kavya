@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Param, ParseIntPipe, Patch, Post, Query } from "@nestjs/common";
+import { Body, Controller, Delete, Get, Param, ParseIntPipe, Patch, Post, Query, UploadedFile, UseInterceptors } from "@nestjs/common";
 import { BooksService } from "./books.service";
 import { CreateBookDto } from "./dto/create-book.dto";
 import { ListBooksDto } from "./dto/list-books.dto";
@@ -7,6 +7,7 @@ import { UseGuards } from "@nestjs/common";
 import { AuthGuard } from "../common/auth.guard";
 import { PermissionGuard, AnyUser, RequiresPermission } from "../common/permissions";
 import { CreateBookByIsbnDto } from "./dto/create-book-by-isbn.dto";
+import { FileInterceptor } from "@nestjs/platform-express";
 @UseGuards(AuthGuard, PermissionGuard)
 @Controller('books')
 export class BooksController {
@@ -28,5 +29,11 @@ export class BooksController {
     }
     @Post('by-isbn') @RequiresPermission('books.edit') createByIsbn(@Body() dto: CreateBookByIsbnDto) {
         return this.books.createByIsbn(dto);
+    }
+    @Post(':id/cover') @RequiresPermission('books.edit') @UseInterceptors(FileInterceptor('file', { limits: { fileSize: 5 * 1024 * 1024 } })) setCover(@Param('id', ParseIntPipe) id: number, @UploadedFile() file?: Express.Multer.File) {
+        return this.books.setCover(id, file);
+    }
+    @Get(':id/cover') @AnyUser() cover(@Param('id', ParseIntPipe) id: number) {
+        return this.books.cover(id);
     }
 }
