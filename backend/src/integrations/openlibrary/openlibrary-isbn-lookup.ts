@@ -23,8 +23,8 @@ export class OpenLibraryIsbnLookup extends IsbnLookup {
                 return hit ? { title: hit.title, authors: (hit.authors ?? []).map((a) => a.name) } : null;
             }
             catch (e) {
-                this.log.warn(`attemp ${attempt + 1} failed: ${(e as Error).message}`);
-                if ( attempt< retries) await new Promise((r) => setTimeout(r, backoff * 2 ** attempt));
+                this.log.warn(`attempt ${attempt + 1} failed: ${(e as Error).message}`);
+                if ( attempt < retries) await new Promise((r) => setTimeout(r, backoff * 2 ** attempt));
             }
         }
         throw new UpstreamError('ISBN lookup is unavailable, try again later');

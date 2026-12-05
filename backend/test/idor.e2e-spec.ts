@@ -4,7 +4,6 @@ import * as request from "supertest";
 import { AppModule } from "../src/app.module";
 import { setupApp } from "../src/app.setup";
 import { PrismaService } from "../src/prisma/prisma.service";
-import { it } from "node:test";
 describe('IDOR on loans', () => {
     let app: INestApplication;
     let prisma: PrismaService;
@@ -15,7 +14,7 @@ describe('IDOR on loans', () => {
         await app.init();
         prisma = app.get(PrismaService);
     });
-    afterAll(() => app.close);
+    afterAll(() => app.close());
     it("returns 404 or anothermember's loan", async () => {
         const other = await prisma.member.create({ data: { name: 'Other', email: `o-${Date.now()}@t.test` } });
         const book = await prisma.book.create({ data: { title: 'T', authors: ['A'] } });

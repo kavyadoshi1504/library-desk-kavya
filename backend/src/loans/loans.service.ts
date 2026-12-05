@@ -6,7 +6,6 @@ import { PrismaService } from "../prisma/prisma.service";
 import { SettingService } from "../settings/settings.service";
 import { CreateLoanDto } from "./dto/create-loan.dto";
 import { ListLoansDto } from "./dto/list-loans.dto";
-import { ExceptionsHandler } from "@nestjs/core/exceptions/exceptions-handler";
 const DAY = 86_400_000;
 const SORTS = ['borrowedAt', 'dueAt'];
 export const TRANSITIONS: Record<LoanStatus, LoanStatus[]> = { borrowed: ['returned', 'lost'], returned: [], lost: [] };
@@ -24,7 +23,7 @@ export class LoansService {
     }
     async get(id: number, scopeMemberId?: number) {
         const loan = await this.prisma.loan.findFirst({ where: { id, deletedAt: null, memberId: scopeMemberId }, include: { events: { orderBy: { id: 'asc' } } } });
-        if (!loan) throw new NotFoundError('Loan ot found');
+        if (!loan) throw new NotFoundError('Loan not found');
         return loan;
     }
     async lend(dto: CreateLoanDto, actorUserId?: number) {
@@ -35,12 +34,12 @@ export class LoansService {
             await tx.$queryRaw`SELECT id FROM members where id = ${dto.memberId} FOR UPDATE`;
             const book = await tx.book.findFirst({ where: { id: dto.bookId, deletedAt: null } });
             const member = await tx.member.findFirst({ where: { id: dto.memberId, deletedAt: null } });
-            if (!book) throw new NotFoundError(' Book Not Found');
-            if (!member) throw new NotFoundError('Member Not Found');
+            if (!book) throw new NotFoundError('Book not found');
+            if (!member) throw new NotFoundError('Member not found');
             const out = await tx.loan.count({ where: { bookId: book.id, status: 'borrowed', deletedAt: null } });
             if (out >= book.totalCopies) throw new ConflictError('No free copy of this book available');
             const has = await tx.loan.count({ where: {memberId: member.id, status: 'borrowed', deletedAt: null } });
-            if (has >= maxLoans) throw new ConflictError(' Member has reachd the maximum loan limit');
+            if (has >= maxLoans) throw new ConflictError('Member has reachd the maximum loan limit');
             const loan = await tx.loan.create({ data: { bookId: book.id, memberId: member.id, dueAt: new Date(Date.now() + loanDays * DAY) } });
             await tx.loanEvent.create({ data: { loanId: loan.id, toStatus: 'borrowed', actorUserId} });
             return loan;

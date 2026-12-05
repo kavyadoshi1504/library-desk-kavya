@@ -7,7 +7,7 @@ export class CreateBookDto {
     @IsArray() @ArrayMinSize(1) @IsString({ each: true})
     authors!: string[];
     @IsOptional() @IsString()
-    category!: string;
+    category?: string;
     @IsOptional() @IsInt() @Min(1)
     totalCopies?: number;
 }
