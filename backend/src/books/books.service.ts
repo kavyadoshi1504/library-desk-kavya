@@ -123,4 +123,9 @@ export class BooksService {
       type: MIME[ext] ?? 'application/octet-stream',
     });
   }
+  async lookupIsbn(isbn: string) {
+    const info = await this.isbnLookup.find(isbn);
+    if (!info) throw new NotFoundError('ISBN not found');
+    return info;
+  }
 }
