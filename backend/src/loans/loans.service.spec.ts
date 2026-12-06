@@ -1,5 +1,5 @@
 import { Prisma } from '@prisma/client';
-import { ConflictError, NotFoundError } from '../common/exceptions';
+import { ConflictError, NotFoundError, ValidationError } from '../common/exceptions';
 import { PrismaService } from '../prisma/prisma.service';
 import { SettingService } from '../settings/settings.service';
 import { ListLoansDto } from './dto/list-loans.dto';
@@ -108,6 +108,19 @@ describe('LoansService', () => {
         'No free copy',
       );
     });
+    it('counts lost copies as unavailable', async () => {
+      ok();
+      tx.loan.count.mockResolvedValueOnce(0);
+      tx.loan.create.mockResolvedValue({ id: 9 });
+      await svc.lend({ bookId: 1, memberId: 2 });
+      expect(tx.loan.count).toHaveBeenNthCalledWith(1, {
+        where: {
+          bookId: 1,
+          status: { in: ['borrowed', 'lost'] },
+          deletedAt: null,
+        },
+      });
+    });
     it('refuses a member at the limit', async () => {
       ok();
       tx.loan.count.mockResolvedValueOnce(0).mockResolvedValueOnce(3);
@@ -197,6 +210,11 @@ describe('LoansService', () => {
       expect(prisma.loan.findMany).toHaveBeenCalledWith(
         expect.objectContaining({ skip: 10, take: 10 }),
       );
+    });
+    it('list refuses a sort field that is not whitelisted', async () => {
+      await expect(
+        svc.list(Object.assign(new ListLoansDto(), { sort: 'fineAmount' })),
+      ).rejects.toThrow(ValidationError);
     });
     it('get puts the member in the where clause and 404s out of scope', async () => {
       prisma.loan.findFirst.mockResolvedValue(null);

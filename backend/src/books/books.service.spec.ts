@@ -39,7 +39,7 @@ describe('BooksService', () => {
   );
   const found = { id: 1, coverPath: null };
   beforeEach(() => jest.resetAllMocks);
-  it('list hides soft-deleted rows as paginates', async () => {
+  it('list hides soft-deleted rows and paginates', async () => {
     book.findMany.mockResolvedValue([]);
     book.count.mockResolvedValue(0);
     await svc.list(
@@ -110,7 +110,7 @@ describe('BooksService', () => {
       data: { deletedAt: expect.any(Date) },
     });
   });
-  it('createdByIsbn throws NotFoundError for an unknown ISBN', async () => {
+  it('createByIsbn throws NotFoundError for an unknown ISBN', async () => {
     await expect(svc.createByIsbn({ isbn: '9870000000002' })).rejects.toThrow(
       NotFoundError,
     );
