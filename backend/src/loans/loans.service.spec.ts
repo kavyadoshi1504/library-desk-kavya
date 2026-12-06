@@ -111,7 +111,9 @@ describe('LoansService', () => {
     it('refuses a member at the limit', async () => {
       ok();
       tx.loan.count.mockResolvedValueOnce(0).mockResolvedValueOnce(3);
-      await expect(svc.lend({ bookId: 1, memberId: 2 })).rejects.toThrow('loan limit');
+      await expect(svc.lend({ bookId: 1, memberId: 2 })).rejects.toThrow(
+        'loan limit',
+      );
       expect(tx.loan.create).not.toHaveBeenCalled();
     });
     it('passes a failing second write up, so the transaction rolls back', async () => {

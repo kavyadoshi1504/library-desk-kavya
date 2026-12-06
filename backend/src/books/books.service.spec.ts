@@ -32,7 +32,7 @@ describe('BooksService', () => {
   };
   const settings = { getNumber: jest.fn() };
   const svc = new BooksService(
-    { book, loan } as unknown as PrismaService, 
+    { book, loan } as unknown as PrismaService,
     new FakeIsbnLookup(),
     storage as unknown as FileStorage,
     settings as unknown as SettingService,
@@ -45,7 +45,8 @@ describe('BooksService', () => {
     await svc.list(
       Object.assign(new ListBooksDto(), { page: 2, pageSize: 10 }),
     );
-    expect(book.findMany).toHaveBeenCalledWith(expect.objectContaining({
+    expect(book.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({
         skip: 10,
         take: 10,
         where: expect.objectContaining({ deletedAt: null }),

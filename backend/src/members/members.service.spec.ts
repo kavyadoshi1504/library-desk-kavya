@@ -54,7 +54,8 @@ describe('MemberService', () => {
         name: 'A',
         email: 'a@b.c',
         phone: '',
-    })).rejects.toThrow(ConflictError);
+      }),
+    ).rejects.toThrow(ConflictError);
   });
   it('update saves for an existing member', async () => {
     member.findFirst.mockResolvedValue({ id: 1 });
