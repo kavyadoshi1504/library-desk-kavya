@@ -13,7 +13,7 @@ describe('SettingService', () => {
     create: jest.fn(),
   };
   const svc = new SettingService({ setting } as unknown as PrismaService);
-  beforeEach(() => jest.resetAllMocks);
+  beforeEach(() => jest.resetAllMocks());
   it('get returns the highest effective version', async () => {
     setting.findFirst.mockResolvedValue({ value: '14' });
     expect(await svc.get('loan_days')).toBe('14');
@@ -50,7 +50,37 @@ describe('SettingService', () => {
       data: { key: 'k', value: 'v', version: 4 },
     });
   });
-  it('set throws NotfoundError for an unkown key', async () => {
+  it('set refuses a bad value and writes nothing', async () => {
+    setting.findFirst.mockResolvedValue({ version: 1 });
+    await expect(svc.set('fine_per_day', 'abc')).rejects.toThrow(
+      ValidationError,
+    );
+    await expect(svc.set('fine_per_day', '-1')).rejects.toThrow(
+      ValidationError,
+    );
+    await expect(svc.set('loan_days', '0')).rejects.toThrow(ValidationError);
+    await expect(svc.set('fine_currency', 'rupees')).rejects.toThrow(
+      ValidationError,
+    );
+    expect(setting.create).not.toHaveBeenCalled();
+  });
+  it('set accepts a good value for a known key', async () => {
+    setting.findFirst.mockResolvedValue({ version: 1 });
+    setting.create.mockResolvedValue({});
+    await svc.set('loan_days', '21');
+    await svc.set('fine_per_day', '0.75');
+    expect(setting.create).toHaveBeenNthCalledWith(1, {
+      data: { key: 'loan_days', value: '21', version: 2 },
+    });
+    expect(setting.create).toHaveBeenNthCalledWith(2, {
+      data: { key: 'fine_per_day', value: '0.75', version: 2 },
+    });
+  });
+  it('set checks the key exists before it checks the value', async () => {
+    setting.findFirst.mockResolvedValue(null);
+    await expect(svc.set('nope', 'abc')).rejects.toThrow(NotFoundError);
+  });
+  it('set throws NotFoundError for an unkown key', async () => {
     setting.findFirst.mockResolvedValue(null);
     await expect(svc.set('nope', 'v')).rejects.toThrow(NotFoundError);
   });

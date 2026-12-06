@@ -17,7 +17,7 @@ describe('IDOR on loans', () => {
     prisma = app.get(PrismaService);
   });
   afterAll(() => app.close());
-  it("returns 404 or anothermember's loan", async () => {
+  it("returns 404 or another member's loan", async () => {
     const other = await prisma.member.create({
       data: { name: 'Other', email: `o-${Date.now()}@t.test` },
     });

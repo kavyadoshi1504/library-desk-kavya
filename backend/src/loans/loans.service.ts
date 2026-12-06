@@ -77,7 +77,11 @@ export class LoansService {
       if (!book) throw new NotFoundError('Book not found');
       if (!member) throw new NotFoundError('Member not found');
       const out = await tx.loan.count({
-        where: { bookId: book.id, status: 'borrowed', deletedAt: null },
+        where: {
+          bookId: book.id,
+          status: { in: ['borrowed', 'lost'] },
+          deletedAt: null,
+        },
       });
       if (out >= book.totalCopies)
         throw new ConflictError('No free copy of this book available');
@@ -85,7 +89,7 @@ export class LoansService {
         where: { memberId: member.id, status: 'borrowed', deletedAt: null },
       });
       if (has >= maxLoans)
-        throw new ConflictError('Member has reachd the maximum loan limit');
+        throw new ConflictError('Member has reached the maximum loan limit');
       const loan = await tx.loan.create({
         data: {
           bookId: book.id,

@@ -11,7 +11,7 @@ export class ExportController {
   async loans() {
     return new StreamableFile(await this.exporter.loanXlsx(), {
       type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-      disposition: 'attachment; filname="loans.xlsx"',
+      disposition: 'attachment; filename="loans.xlsx"',
     });
   }
 }
