@@ -23,13 +23,11 @@ export class ExportService {
             { header: 'Currency', key: 'cur', width: 10 }
         ];
         ws.getRow(1).font = { bold: true };
-        for (const l of loans) {
-            ws.addRow({ id: l.id, book: l.book.title, member: l.member.name, status: l.status, borrowed: l.borrowedAt, due: l.dueAt, returned: l.returnedAt, fine: l.fineAmount?.toNumber() ?? null, cur: l.fineCurrency});
-            const last = Math.max(loans.length + 1, 2);
-            const total = ws.addRow({ book: 'Total Fines' });
-            total.getCell('fine').value = { formula: `SUM(H2:${last})` };
-            total.font = { bold: true };
-            return new Uint8Array((await wb.xlsx.writeBuffer()) as ArrayBuffer);
-        }
+        for (const l of loans) ws.addRow({ id: l.id, book: l.book.title, member: l.member.name, status: l.status, borrowed: l.borrowedAt, due: l.dueAt, returned: l.returnedAt, fine: l.fineAmount?.toNumber() ?? null, cur: l.fineCurrency});
+        const last = Math.max(loans.length + 1, 2);
+        const total = ws.addRow({ book: 'Total Fines' });
+        total.getCell('fine').value = { formula: `SUM(H2:H${last})` };
+        total.font = { bold: true };
+        return new Uint8Array((await wb.xlsx.writeBuffer()) as ArrayBuffer);
     }
 }
