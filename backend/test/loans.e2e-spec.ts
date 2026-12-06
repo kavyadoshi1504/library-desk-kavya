@@ -7,8 +7,12 @@ describe('loans routes', () => {
   let lib: Agent;
   let member: Agent;
   const stamp = Date.now();
-  const newBook = (copies = 1) => prisma.book.create({ data: { title: `L-${stamp}`, authors: ['A'], totalCopies: copies } });
-  const newMember = (n: string) => prisma.member.create({ data: { name: n, email: `${n}-${stamp}@t.test` } });
+  const newBook = (copies = 1) =>
+    prisma.book.create({
+      data: { title: `L-${stamp}`, authors: ['A'], totalCopies: copies },
+    });
+  const newMember = (n: string) =>
+    prisma.member.create({ data: { name: n, email: `${n}-${stamp}@t.test` } });
   const lend = (bookId: number, memberId: number) =>
     lib.post(`${API}/loans`).send({ book_id: bookId, member_id: memberId });
   beforeAll(async () => {

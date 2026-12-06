@@ -9,8 +9,21 @@ express-session, bcrypt, Jest, supertest, exceljs, Swagger.
 ## Setup
 1. `nvm use`
 2. `cp .env.example .env` and fill in real values. Copy it to `backend/.env` too.
-3. Start the databases:
-   `docker compose up -d`
+3. Start the databases: `docker compose up -d` (creates `library` and `library_test`)
+## Tests
+- Unit specs, changed files only: `cd backend && npx jest --onlyChanged`
+- Unit specs, all: `npm test`
+- HTTP tests (needs the test database migrated and seeded, see below): `npm run test:e2e`
+- Type check: `npx tsc --noEmit`
+
+Test database, once:
+`set -a; source .env; set +a; DATABASE_URL="$TEST_DATABASE_URL" npx prisma migrate deploy && DATABASE_URL="$TEST_DATABASE_URL" npx prisma db seed`
+
+## Docs
+- Swagger: http://localhost:3001/api/docs
+- Requests: `docs/library-desk.postman_collection.json`
+- Security: `docs/OWASP.md`
+- Backup check: `./scripts/backup-db.sh` then `./scripts/restore-check.sh <dump>`
 4. `cd backend && npm install`
 5. `npx prisma migrate dev`
 6. `npx prisma db seed`

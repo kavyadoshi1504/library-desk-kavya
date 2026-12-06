@@ -1,0 +1,34 @@
+{
+  "info": {
+    "name": "Library Desk API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base", "value": "http://localhost:3001/api/v1" },
+    { "key": "seed_password", "value": "" }
+  ],
+  "item": [
+    { "name": "Auth: login admin", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{base}}/auth/login", "body": { "mode": "raw", "raw": "{\"email\":\"admin@library.test\",\"password\":\"{{seed_password}}\"}" } } },
+    { "name": "Auth: login librarian", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{base}}/auth/login", "body": { "mode": "raw", "raw": "{\"email\":\"librarian@library.test\",\"password\":\"{{seed_password}}\"}" } } },
+    { "name": "Auth: login member", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{base}}/auth/login", "body": { "mode": "raw", "raw": "{\"email\":\"member@library.test\",\"password\":\"{{seed_password}}\"}" } } },
+    { "name": "Auth: me", "request": { "method": "GET", "url": "{{base}}/auth/me" } },
+    { "name": "Auth: logout", "request": { "method": "POST", "url": "{{base}}/auth/logout" } },
+    { "name": "Books: list (page, filter, sort)", "request": { "method": "GET", "url": "{{base}}/books?page=1&page_size=5&category=Fiction&sort=title&order=asc" } },
+    { "name": "Books: get", "request": { "method": "GET", "url": "{{base}}/books/1" } },
+    { "name": "Books: create", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{base}}/books", "body": { "mode": "raw", "raw": "{\"title\":\"New book\",\"authors\":[\"Someone\"],\"category\":\"Art\",\"total_copies\":2}" } } },
+    { "name": "Books: update", "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{base}}/books/1", "body": { "mode": "raw", "raw": "{\"title\":\"Renamed\"}" } } },
+    { "name": "Books: delete", "request": { "method": "DELETE", "url": "{{base}}/books/1" } },
+    { "name": "Books: add by ISBN", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{base}}/books/by-isbn", "body": { "mode": "raw", "raw": "{\"isbn\":\"9780140328721\"}" } } },
+    { "name": "Books: upload cover", "request": { "method": "POST", "url": "{{base}}/books/1/cover", "body": { "mode": "formdata", "formdata": [{ "key": "file", "type": "file" }] } } },
+    { "name": "Books: get cover", "request": { "method": "GET", "url": "{{base}}/books/1/cover" } },
+    { "name": "Members: list", "request": { "method": "GET", "url": "{{base}}/members?page_size=10" } },
+    { "name": "Members: create", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{base}}/members", "body": { "mode": "raw", "raw": "{\"name\":\"Asha\",\"email\":\"asha@example.com\"}" } } },
+    { "name": "Loans: list", "request": { "method": "GET", "url": "{{base}}/loans?status=borrowed&sort=due_at" } },
+    { "name": "Loans: lend", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{base}}/loans", "body": { "mode": "raw", "raw": "{\"book_id\":1,\"member_id\":1}" } } },
+    { "name": "Loans: return", "request": { "method": "POST", "url": "{{base}}/loans/1/return" } },
+    { "name": "Loans: lose", "request": { "method": "POST", "url": "{{base}}/loans/1/lose" } },
+    { "name": "Settings: list", "request": { "method": "GET", "url": "{{base}}/settings" } },
+    { "name": "Settings: set fine_per_day", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{base}}/settings/fine_per_day", "body": { "mode": "raw", "raw": "{\"value\":\"0.75\"}" } } },
+    { "name": "Export: loans.xlsx", "request": { "method": "GET", "url": "{{base}}/export/loans.xlsx" } }
+  ]
+}

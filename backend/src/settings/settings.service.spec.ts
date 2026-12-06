@@ -40,7 +40,7 @@ describe('SettingService', () => {
     await svc.list();
     expect(setting.findMany).toHaveBeenCalledWith(
       expect.objectContaining({ take: 100, distinct: ['key'] }),
-    )
+    );
   });
   it('set inserts version + 1', async () => {
     setting.findFirst.mockResolvedValue({ version: 3 });
@@ -56,7 +56,12 @@ describe('SettingService', () => {
   });
   it('set turns a concurrent insert (P2002) into a ConflictError', async () => {
     setting.findFirst.mockResolvedValue({ version: 1 });
-    setting.create.mockRejectedValue(new Prisma.PrismaClientKnownRequestError('dup', { code: 'P2002', clientVersion: '5' }));
+    setting.create.mockRejectedValue(
+      new Prisma.PrismaClientKnownRequestError('dup', {
+        code: 'P2002',
+        clientVersion: '5',
+      }),
+    );
     await expect(svc.set('k', 'v')).rejects.toThrow(ConflictError);
   });
 });
