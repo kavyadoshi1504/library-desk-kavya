@@ -1,5 +1,9 @@
 import { Prisma } from '@prisma/client';
-import { ConflictError, NotFoundError, ValidationError } from '../common/exceptions';
+import {
+  ConflictError,
+  NotFoundError,
+  ValidationError,
+} from '../common/exceptions';
 import { PrismaService } from '../prisma/prisma.service';
 import { SettingService } from '../settings/settings.service';
 import { ListLoansDto } from './dto/list-loans.dto';

@@ -21,10 +21,13 @@ export class AllExceptionFilter implements ExceptionFilter {
       const m = typeof r === 'string' ? r : (r.message ?? e.message);
       message = Array.isArray(m) ? m.join('; ') : m;
       code =
-        status === 400 ? 'VALIDATION_ERROR'
-          : status === 413 ? 'PAYLOAD_TOO_LARGE'
-          : status === 429 ? 'RATE_LIMITED'
-            : `HTTP ${status}`;
+        status === 400
+          ? 'VALIDATION_ERROR'
+          : status === 413
+            ? 'PAYLOAD_TOO_LARGE'
+            : status === 429
+              ? 'RATE_LIMITED'
+              : `HTTP ${status}`;
     } else {
       console.error(e);
     }

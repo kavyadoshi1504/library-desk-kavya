@@ -24,12 +24,19 @@ import {
 } from '../common/permissions';
 import { CreateBookByIsbnDto } from './dto/create-book-by-isbn.dto';
 import { FileInterceptor } from '@nestjs/platform-express';
+import { LookupIsbnDto } from './dto/lookup-isbn.dto';
+const HARD_CEILING = 10 * 1024 * 1024;
 @UseGuards(AuthGuard, PermissionGuard)
 @Controller('books')
 export class BooksController {
   constructor(private books: BooksService) {}
   @Get() @AnyUser() list(@Query() q: ListBooksDto) {
     return this.books.list(q);
+  }
+  @Get('lookup') @RequiresPermission('books.edit') lookup(
+    @Query() q: LookupIsbnDto,
+  ) {
+    return this.books.lookupIsbn(q.isbn);
   }
   @Get(':id') @AnyUser() get(@Param('id', ParseIntPipe) id: number) {
     return this.books.get(id);
@@ -56,7 +63,7 @@ export class BooksController {
   @Post(':id/cover')
   @RequiresPermission('books.edit')
   @UseInterceptors(
-    FileInterceptor('file', { limits: { fileSize: 5 * 1024 * 1024 } }),
+    FileInterceptor('file', { limits: { fileSize: HARD_CEILING } }),
   )
   setCover(
     @Param('id', ParseIntPipe) id: number,
