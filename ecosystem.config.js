@@ -3,7 +3,7 @@ module.exports = {
     {
       name: 'library-api',
       cwd: '/srv/library/current/backend',
-      script: 'dist/main.js',
+      script: 'dist/src/main.js',
       env: { NODE_ENV: 'production', PORT: 3001 },
     },
     {
