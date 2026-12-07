@@ -10,6 +10,9 @@ express-session, bcrypt, Jest, supertest, exceljs, Swagger.
 1. `nvm use`
 2. `cp .env.example .env` and fill in real values. Copy it to `backend/.env` too.
 3. Start the databases: `docker compose up -d` (creates `library` and `library_test`)
+Whole stack in Docker (Postgres, Redis, API, web): `docker compose --profile app up -d --build`, then open http://localhost:3000.
+The plain `docker compose up -d` starts only Postgres and Redis.
+
 ## Tests
 - Unit specs, changed files only: `cd backend && npx jest --onlyChanged`
 - Unit specs, all: `npm test`
