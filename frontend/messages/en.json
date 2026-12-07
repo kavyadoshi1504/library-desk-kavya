@@ -1,0 +1,132 @@
+{
+  "app": {
+    "name": "Library Desk",
+    "skip": "Skip to main content",
+    "signOut": "Sign out",
+    "menu": "Main menu"
+  },
+  "nav": {
+    "books": "Books",
+    "loans": "Loans",
+    "members": "Members",
+    "settings": "Settings"
+  },
+  "common": {
+    "loading": "Loading",
+    "retry": "Try again",
+    "errorTitle": "Something went wrong. Please try again.",
+    "previous": "Previous",
+    "next": "Next",
+    "pageOf": "Page {page} of {pages}",
+    "perPage": "Per page",
+    "pagination": "Pagination",
+    "notFoundTitle": "Not found",
+    "notFoundBody": "We could not find what you are looking for.",
+    "backToBooks": "Back to books"
+  },
+  "login": {
+    "title": "Sign in",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Sign in",
+    "submitting": "Signing in…",
+    "failed": "Could not sign in. Please try again."
+  },
+  "books": {
+    "title": "Books",
+    "add": "Add book",
+    "empty": "No books yet.",
+    "by": "by {authors}",
+    "copies": "{count, plural, one {# copy} other {# copies}}",
+    "coverOf": "Cover of {title}"
+  },
+  "bookForm": {
+    "new": "Add a book",
+    "noPermission": "You do not have permission to add books.",
+    "isbn": "ISBN",
+    "isbnHint": "Optional. Use Look up to fill the title and authors.",
+    "lookup": "Look up",
+    "lookingUp": "Looking up…",
+    "found": "Found. Title and authors filled in.",
+    "lookupFailed": "Could not look up this ISBN. Please try again.",
+    "title": "Title",
+    "authors": "Authors",
+    "authorN": "Author {n}",
+    "removeAuthor": "Remove author {n}",
+    "addAuthor": "Add author",
+    "category": "Category",
+    "copies": "Total copies",
+    "saving": "Saving…",
+    "submitSave": "Save changes",
+    "submitNew": "Add book"
+  },
+  "detail": {
+    "authors": "Authors",
+    "isbn": "ISBN",
+    "category": "Category",
+    "copies": "Copies",
+    "edit": "Edit",
+    "closeEdit": "Close editor",
+    "delete": "Delete",
+    "confirmDelete": "Delete this book? This cannot be undone.",
+    "cover": "Cover image",
+    "coverHint": "JPEG, PNG or WebP.",
+    "coverUpdated": "Cover updated.",
+    "saved": "Changes saved.",
+    "failed": "Something went wrong. Please try again."
+  },
+  "lend": {
+    "title": "Lend this book",
+    "member": "Member",
+    "choose": "Choose a member",
+    "submit": "Lend",
+    "lending": "Lending…",
+    "done": "Lent. Due {date}.",
+    "failed": "Could not lend this book. Please try again."
+  },
+  "loans": {
+    "title": "Loans",
+    "titleMine": "My loans",
+    "export": "Export to Excel",
+    "empty": "No loans yet.",
+    "listLabel": "Loans",
+    "book": "Book",
+    "member": "Member",
+    "due": "Due",
+    "status": "Status",
+    "fine": "Fine",
+    "actions": "Actions",
+    "borrowed": "Borrowed",
+    "returned": "Returned",
+    "lost": "Lost",
+    "overdue": "Overdue",
+    "return": "Return",
+    "lose": "Mark lost",
+    "working": "Working…",
+    "confirmLose": "Mark this book as lost? This cannot be undone.",
+    "failed": "Something went wrong. Please try again."
+  },
+  "members": {
+    "title": "Members",
+    "add": "Add member",
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone (optional)",
+    "submit": "Add member",
+    "saving": "Saving…",
+    "empty": "No members yet.",
+    "listLabel": "Members",
+    "actions": "Actions",
+    "delete": "Delete",
+    "deleteName": "Delete {name}",
+    "confirmDelete": "Delete {name}? This cannot be undone.",
+    "failed": "Something went wrong. Please try again."
+  },
+  "settings": {
+    "title": "Settings",
+    "save": "Save",
+    "saving": "Saving…",
+    "saved": "Saved.",
+    "failed": "Something went wrong. Please try again."
+  }
+}
