@@ -1,6 +1,7 @@
 'use client';
+import { AlertCircle, Download, Trash2 } from 'lucide-react';   // added Download
+import { Button, buttonCls } from '@/components/ui/Button';     // added buttonCls
 import { zodResolver } from '@hookform/resolvers/zod';
-import { AlertCircle, Trash2 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
@@ -10,7 +11,6 @@ import { ErrorRetry } from '@/components/common/ErrorRetry';
 import { FormFieldWrapper, inputCls } from '@/components/common/FormFieldWrapper';
 import { LoadingSkeleton } from '@/components/common/LoadingSkeleton';
 import { Pagination } from '@/components/common/Pagination';
-import { Button } from '@/components/ui/Button';
 import { createMember, deleteMember, useMembers } from '@/hooks/useMembers';
 import { pageQuery } from '@/lib/api';
 import { applyServerError, memberSchema, type MemberFormValues } from '@/lib/schemas';
@@ -113,8 +113,16 @@ export function MembersPageClient({ paging, initial }: { paging: Paging; initial
                     <td className="p-3 font-medium">{m.name}</td>
                     <td className="p-3">{m.email}</td>
                     <td className="p-3">{m.phone ?? '—'}</td>
-                    <td className="p-3">
-                      <Button variant="danger" onClick={() => onDelete(m)} aria-label={t('deleteName', { name: m.name })}>
+                    <td className="flex flex-wrap gap-2 p-3">
+                        <a
+                          href={`/api/v1/export/loans.xlsx?member_id=${m.id}`}
+                          className={buttonCls('secondary')}
+                          aria-label={t('exportName', { name: m.name })}
+                        >
+                          <Download aria-hidden className="size-4" />
+                          {t('exportLoans')}
+                        </a>
+                        <Button variant="danger" onClick={() => onDelete(m)} aria-label={t('deleteName', { name: m.name })}>
                         <Trash2 aria-hidden className="size-4" />
                         {t('delete')}
                       </Button>

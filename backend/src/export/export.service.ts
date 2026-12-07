@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import { NotFoundError } from '../common/exceptions';
 import * as ExcelJS from 'exceljs';
 import { PrismaService } from '../prisma/prisma.service';
 import { SettingService } from '../settings/settings.service';
@@ -8,10 +9,20 @@ export class ExportService {
     private prisma: PrismaService,
     private settings: SettingService,
   ) {}
-  async loanXlsx(): Promise<Uint8Array> {
+  async loanXlsx(memberId?: number): Promise<Uint8Array> {
+    if (memberId !== undefined) {
+      const m = await this.prisma.member.findFirst({
+        where: { id: memberId, deletedAt: null },
+        select: { id: true },
+      });
+      if (!m) throw new NotFoundError('Member not found');
+    }
     const max = await this.settings.getNumber('export_max_rows');
     const loans = await this.prisma.loan.findMany({
-      where: { deletedAt: null },
+      where: {
+        deletedAt: null,
+        ...(memberId === undefined ? {} : { memberId }),
+      },
       orderBy: { id: 'asc' },
       take: max,
       include: {

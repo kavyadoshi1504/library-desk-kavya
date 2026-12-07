@@ -39,4 +39,21 @@ describe('settings and export routes', () => {
       .expect('content-type', /spreadsheetml/);
     await member.get(`${API}/export/loans.xlsx`).expect(403);
   });
+  it('GET /export/loans.xlsx?memberId=: filters to one member; unknown member 404; bad id 400; member 403', async () => {
+    const m = await lib
+      .post(`${API}/members`)
+      .send({
+        name: 'Export Person',
+        email: `export-${Date.now()}@library.test`,
+      })
+      .expect(201);
+    await lib
+      .get(`${API}/export/loans.xlsx?member_id=${m.body.data.id}`)
+      .expect(200)
+      .expect('content-type', /spreadsheetml/)
+      .expect('content-disposition', /loans-member-/);
+    await lib.get(`${API}/export/loans.xlsx?member_id=99999999`).expect(404);
+    await lib.get(`${API}/export/loans.xlsx?member_id=abc`).expect(400);
+    await member.get(`${API}/export/loans.xlsx?member_id=1`).expect(403);
+  });
 });

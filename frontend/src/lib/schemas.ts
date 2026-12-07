@@ -28,6 +28,12 @@ export const memberSchema = z.object({
   phone: z.string().trim(),
 });
 export type MemberFormValues = z.infer<typeof memberSchema>;
+export const staffSchema = z.object({
+  email: z.string().trim().email('emailInvalid'),
+  password: z.string().min(10, 'passwordTooShort'),
+  role: z.enum(['admin', 'librarian']),
+});
+export type StaffFormValues = z.infer<typeof staffSchema>;
 export function applyServerError<T extends FieldValues>(
   err: unknown,
   setError: UseFormSetError<T>,
