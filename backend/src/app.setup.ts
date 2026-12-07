@@ -10,6 +10,7 @@ import { CacheService } from './cache/cache.service';
 import { SettingService } from './settings/settings.service';
 export async function setupApp(app: INestApplication) {
   app.setGlobalPrefix('api/v1');
+  app.getHttpAdapter().getInstance().set('trust proxy', 1);
   app.use(helmet());
   app.useGlobalPipes(
     new ValidationPipe({
@@ -34,7 +35,9 @@ export async function setupApp(app: INestApplication) {
       rolling: true,
       cookie: {
         maxAge: hours * 3_600_000,
-        secure: process.env.NODE_ENV === 'production',
+        secure: process.env.COOKIE_SECURE
+          ? process.env.COOKIE_SECURE === 'true'
+          : process.env.NODE_ENV === 'production',
         httpOnly: true,
         sameSite: 'lax',
       },
