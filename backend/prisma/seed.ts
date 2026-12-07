@@ -1,10 +1,16 @@
 import { PrismaClient } from '@prisma/client';
 import * as bcrypt from 'bcrypt';
 const prisma = new PrismaClient();
-const PERMS = ['books.edit', 'loans.manage', 'settings.edit', 'users.manage'];
+const PERMS = [
+  'books.edit',
+  'loans.manage',
+  'settings.edit',
+  'users.manage',
+  'audit.view',
+];
 const ROLE_PERMS: Record<string, string[]> = {
   admin: PERMS,
-  librarian: ['books.edit', 'loans.manage'],
+  librarian: ['books.edit', 'loans.manage', 'audit.view'],
   member: [],
 };
 const SETTINGS: Record<string, string> = {

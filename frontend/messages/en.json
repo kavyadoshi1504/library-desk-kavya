@@ -9,6 +9,7 @@
     "books": "Books",
     "loans": "Loans",
     "members": "Members",
+    "audit": "Audit",
     "staff": "Staff",
     "settings": "Settings"
   },
@@ -34,7 +35,8 @@
     "authorsRequired": "Add at least one author",
     "copiesInvalid": "Enter a whole number, 1 or more",
     "nameRequired": "Name is required",
-    "passwordTooShort": "Password must be at least 10 characters"
+    "passwordTooShort": "Password must be at least 10 characters",
+    "dateRangeInvalid": "The From date must be on or before the To date"
   },
   "login": {
     "title": "Sign in",
@@ -165,5 +167,27 @@
     "saving": "Saving…",
     "saved": "Saved.",
     "failed": "Something went wrong. Please try again."
+  },
+  "audit": {
+    "title": "Audit log",
+    "intro": "Every lend, return and lost mark, newest first. Times are India time.",
+    "filters": "Filters",
+    "action": "Action",
+    "allActions": "All actions",
+    "lent": "Lent",
+    "returned": "Returned",
+    "lost": "Marked lost",
+    "from": "From",
+    "to": "To",
+    "apply": "Apply filters",
+    "clear": "Clear filters",
+    "empty": "No matching activity.",
+    "listLabel": "Audit log",
+    "when": "When",
+    "book": "Book",
+    "member": "Member",
+    "by": "By",
+    "loan": "Loan",
+    "unknown": "Unknown"
   }
 }
