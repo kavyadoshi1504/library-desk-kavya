@@ -24,6 +24,16 @@
     "notFoundBody": "We could not find what you are looking for.",
     "backToBooks": "Back to books"
   },
+  "validation": {
+    "emailInvalid": "Enter a valid email address",
+    "passwordRequired": "Enter your password",
+    "isbnInvalid": "Enter a valid ISBN-10 or ISBN-13",
+    "titleRequired": "Title is required",
+    "authorNameRequired": "Author name is required",
+    "authorsRequired": "Add at least one author",
+    "copiesInvalid": "Enter a whole number, 1 or more",
+    "nameRequired": "Name is required"
+  },
   "login": {
     "title": "Sign in",
     "email": "Email",

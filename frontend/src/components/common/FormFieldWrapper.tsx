@@ -1,3 +1,4 @@
+import { useTranslations } from 'next-intl';
 import { AlertCircle } from 'lucide-react';
 import type { ReactNode } from 'react';
 export const inputCls =
@@ -13,7 +14,9 @@ interface Props {
     'aria-describedby': string | undefined;
   }) => ReactNode;
 }
-export function FormFieldWrapper({ id, label, error, hint, children }: Props) {
+export function FormFieldWrapper({ id, label, error: rawError, hint, children }: Props) {
+  const tv = useTranslations('validation');
+  const error = rawError && tv.has(rawError) ? tv(rawError) : rawError;
   const describedBy = [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(' ') || undefined;
   return (
     <div className="space-y-1">

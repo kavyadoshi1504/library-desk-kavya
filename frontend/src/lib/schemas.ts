@@ -5,26 +5,26 @@ const ISBN = /^(97[89])?\d{9}[\dX]$/;
 export const cleanIsbn = (v: string) => v.replace(/[-\s]/g, '');
 export const isValidIsbn = (v: string) => ISBN.test(cleanIsbn(v));
 export const loginSchema = z.object({
-  email: z.string().trim().email('Enter a valid email address'),
-  password: z.string().min(1, 'Enter your password'),
+  email: z.string().trim().email('emailInvalid'),
+  password: z.string().min(1, 'passwordRequired'),
 });
 export type LoginValues = z.infer<typeof loginSchema>;
 export const bookSchema = z.object({
   isbn: z
     .string()
     .trim()
-    .refine((v) => v === '' || isValidIsbn(v), 'Enter a valid ISBN-10 or ISBN-13'),
-  title: z.string().trim().min(1, 'Title is required'),
+    .refine((v) => v === '' || isValidIsbn(v), 'isbnInvalid'),
+  title: z.string().trim().min(1, 'titleRequired'),
   authors: z
-    .array(z.object({ name: z.string().trim().min(1, 'Author name is required') }))
-    .min(1, 'Add at least one author'),
+    .array(z.object({ name: z.string().trim().min(1, 'authorNameRequired') }))
+    .min(1, 'authorsRequired'),
   category: z.string().trim(),
-  total_copies: z.string().regex(/^[1-9]\d*$/, 'Enter a whole number, 1 or more'),
+  total_copies: z.string().regex(/^[1-9]\d*$/, 'copiesInvalid'),
 });
 export type BookFormValues = z.infer<typeof bookSchema>;
 export const memberSchema = z.object({
-  name: z.string().trim().min(1, 'Name is required'),
-  email: z.string().trim().email('Enter a valid email address'),
+  name: z.string().trim().min(1, 'nameRequired'),
+  email: z.string().trim().email('emailInvalid'),
   phone: z.string().trim(),
 });
 export type MemberFormValues = z.infer<typeof memberSchema>;

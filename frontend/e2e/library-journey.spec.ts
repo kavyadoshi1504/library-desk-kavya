@@ -1,16 +1,10 @@
 import { execFileSync } from 'node:child_process';
 import { expect, test } from '@playwright/test';
 const PASSWORD = process.env.SEED_PASSWORD ?? 'changeme-demo';
-function makeLatestLoanLate(): boolean {
+function makeLatestLoanLate() {
   const sql = "UPDATE loans SET due_at = now() - interval '2 days 12 hours' WHERE id = (SELECT max(id) FROM loans)";
-  try {
-    execFileSync('docker', ['exec', 'library-pg', 'psql', '-U', 'postgres', '-d', 'library', '-c', sql], {
-      stdio: 'ignore',
-    });
-    return true;
-  } catch {
-    return false;
-  }
+  // throws if docker/psql fails, so the test can't pass without a real late return
+  execFileSync('docker', ['exec', 'library-pg', 'psql', '-U', 'postgres', '-d', 'library', '-c', sql]);
 }
 test('sign in, add a book by ISBN, lend it, return it, see the fine', async ({ page }) => {
   await page.goto('/login');
@@ -30,10 +24,10 @@ test('sign in, add a book by ISBN, lend it, return it, see the fine', async ({ p
   await page.getByLabel('Member').selectOption({ label: 'Demo Member' });
   await page.getByRole('button', { name: 'Lend', exact: true }).click();
   await expect(page.getByRole('status')).toContainText('Lent. Due');
-  const late = makeLatestLoanLate();
+  makeLatestLoanLate();
   await page.getByRole('link', { name: 'Loans' }).click();
   const row = page.getByRole('row', { name: new RegExp(title) });
   await row.getByRole('button', { name: /^Return/ }).click();
   await expect(row).toContainText('Returned');
-  await expect(row).toContainText(late ? 'INR 1.50' : 'INR 0.00');
+  await expect(row).toContainText('INR 2.25');
 });

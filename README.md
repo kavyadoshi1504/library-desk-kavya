@@ -53,3 +53,9 @@ Swagger docs: http://localhost:3001/api/docs
 - `backend/src/<module>/` controller, service, module, dto, spec
 - `backend/src/integrations/openlibrary/` interface, fake, real
 - `scripts/` bash helpers
+
+## Frontend
+- Needs the API on :3001 and the seeded database (see Setup).
+- `cd frontend && npm install && npm run dev` (http://localhost:3000)
+- Component tests: `npm test`
+- Playwright journey at 390/768/1280: `npx playwright install chromium`, then `SEED_PASSWORD=<your seed password> npm run test:e2e`. It backdates a loan through `docker exec library-pg psql`, so the Postgres container must be up.

@@ -41,7 +41,7 @@ export function BookForm({ book, onSaved }: { book?: Book; onSaved?: () => void 
   async function onLookup() {
     const isbn = getValues('isbn');
     if (!isValidIsbn(isbn)) {
-      setError('isbn', { message: 'Enter a valid ISBN-10 or ISBN-13' });
+      setError('isbn', { message: 'isbnInvalid' });
       return;
     }
     setLooking(true);
