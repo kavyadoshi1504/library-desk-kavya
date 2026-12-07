@@ -6,3 +6,9 @@ backend/uploads/*
 !backend/uploads/.gitkeep
 jar
 backend/uploads-test/
+.next/
+next-env.d.ts
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
