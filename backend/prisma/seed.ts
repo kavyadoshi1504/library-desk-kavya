@@ -7,10 +7,11 @@ const PERMS = [
   'settings.edit',
   'users.manage',
   'audit.view',
+  'dashboard.view',
 ];
 const ROLE_PERMS: Record<string, string[]> = {
   admin: PERMS,
-  librarian: ['books.edit', 'loans.manage', 'audit.view'],
+  librarian: ['books.edit', 'loans.manage', 'audit.view', 'dashboard.view'],
   member: [],
 };
 const SETTINGS: Record<string, string> = {

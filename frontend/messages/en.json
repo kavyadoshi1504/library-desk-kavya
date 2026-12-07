@@ -6,6 +6,7 @@
     "menu": "Main menu"
   },
   "nav": {
+    "dashboard": "Dashboard",
     "books": "Books",
     "loans": "Loans",
     "members": "Members",
@@ -189,5 +190,19 @@
     "by": "By",
     "loan": "Loan",
     "unknown": "Unknown"
+  },
+    "dashboard": {
+    "title": "Dashboard",
+    "intro": "A snapshot of the library right now. It refreshes every minute.",
+    "loansOut": "Loans out",
+    "loansOutHint": "Borrowed and not yet returned.",
+    "overdue": "Overdue loans",
+    "overdueSome": "Needs follow-up",
+    "overdueNone": "Nothing overdue",
+    "fines": "Fines charged",
+    "finesHint": "Total on returned loans.",
+    "books": "Books",
+    "booksHint": "Titles in the catalogue, not copies.",
+    "members": "Members"
   }
 }

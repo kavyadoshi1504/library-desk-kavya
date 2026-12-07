@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatDateTime, formatMoney } from './format';
+import { formatDateTime, formatMoney, formatNumber } from './format';
 describe('formatMoney', () => {
   it('keeps the decimal text exact and groups thousands', () => {
     expect(formatMoney('1234.5', 'INR')).toBe('INR 1,234.50');
@@ -14,5 +14,12 @@ describe('formatMoney', () => {
 describe('formatDateTime', () => {
   it('shows India time, not UTC', () => {
     expect(formatDateTime('2026-12-07T10:30:00Z')).toMatch(/7 Dec 2026.*4:00/);
+  });
+});
+describe('formatNumber', () => {
+  it('groups digits the Indian way', () => {
+    expect(formatNumber(0)).toBe('0');
+    expect(formatNumber(1284)).toBe('1,284');
+    expect(formatNumber(123456)).toBe('1,23,456');
   });
 });

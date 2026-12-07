@@ -13,6 +13,7 @@ import { OpenLibraryModule } from './integrations/openlibrary/openlibrary.module
 import { ExportModule } from './export/export.module';
 import { UsersModule } from './users/users.module';
 import { AuditModule } from './audit/audit.module';
+import { DashboardModule } from './dashboard/dashboard.module';
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
@@ -28,6 +29,7 @@ import { AuditModule } from './audit/audit.module';
     OpenLibraryModule,
     ExportModule,
     AuditModule,
+    DashboardModule,
   ],
   providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],
 })
